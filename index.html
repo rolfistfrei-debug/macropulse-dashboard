@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Personal crypto macro and liquidity monitor">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>MacroPulse · Crypto Liquidity Monitor</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">M</div><div><b>MACROPULSE</b><small>CRYPTO LIQUIDITY MONITOR</small></div></div>
+    <div class="top-actions">
+      <span id="connection" class="pill muted">Connecting…</span>
+      <button id="refreshBtn" class="icon-btn" aria-label="Refresh data" title="Refresh">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">MARKET REGIME · LIVE CALCULATION</div>
+        <h1>Liquidity &amp; Crypto Cycle</h1>
+        <p class="sub">A data-led view of whether conditions are improving for Bitcoin and altcoins.</p>
+      </div>
+      <div class="hero-meta"><span id="lastUpdated">Waiting for first update</span><span>·</span><span>Refreshes every 15 min while open</span></div>
+    </section>
+
+    <section class="score-grid">
+      <article class="panel score-panel">
+        <div class="panel-head"><span>MACRO / CRYPTO SCORE</span><span class="info" title="Composite conditions score, not a probability or price prediction.">i</span></div>
+        <div class="score-row"><div id="score" class="score-number">—</div><div><div id="regime" class="regime">CALCULATING</div><div id="scoreCaption" class="muted small">Waiting for sufficient observations</div></div></div>
+        <div class="meter"><div id="scoreFill"></div></div>
+        <div class="meter-labels"><span>Risk-off</span><span>Mixed</span><span>Expansion</span></div>
+        <p id="scoreExplanation" class="explanation">The score will appear when the first data sources respond.</p>
+      </article>
+      <article class="panel btc-panel">
+        <div class="panel-head"><span>BITCOIN</span><span id="btcChange" class="change muted">—</span></div>
+        <div id="btcPrice" class="big-price">—</div>
+        <div class="muted small">USD · CoinPaprika</div>
+        <div class="spark" id="btcSpark"></div>
+        <div class="mini-stats"><div><span>24h volume</span><b id="btcVolume">—</b></div><div><span>Market cap</span><b id="btcCap">—</b></div></div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div><div class="eyebrow">THE LIQUIDITY ENGINE</div><h2>Macro indicators</h2></div><span class="muted small">Latest published observations</span></div>
+      <div class="cards-grid">
+        <article class="panel metric"><div class="metric-head"><span>FED TOTAL ASSETS</span><span class="source-tag">FRED · WALCL</span></div><div id="walcl" class="metric-value">—</div><div id="walclDate" class="metric-foot">—</div><div id="walclTrend" class="metric-trend">Waiting for data</div></article>
+        <article class="panel metric"><div class="metric-head"><span>TREASURY GENERAL ACCOUNT</span><span class="source-tag">FRED · WTREGEN</span></div><div id="tga" class="metric-value">—</div><div id="tgaDate" class="metric-foot">—</div><div id="tgaTrend" class="metric-trend">Waiting for data</div></article>
+        <article class="panel metric"><div class="metric-head"><span>OVERNIGHT REVERSE REPO</span><span class="source-tag">FRED · RRPONTSYD</span></div><div id="rrp" class="metric-value">—</div><div id="rrpDate" class="metric-foot">—</div><div id="rrpTrend" class="metric-trend">Waiting for data</div></article>
+        <article class="panel metric"><div class="metric-head"><span>SOFR FUNDING RATE</span><span class="source-tag">FRED · SOFR</span></div><div id="sofr" class="metric-value">—</div><div id="sofrDate" class="metric-foot">—</div><div id="sofrTrend" class="metric-trend">Waiting for data</div></article>
+      </div>
+      <article class="panel net-panel">
+        <div class="metric-head"><span>ESTIMATED US NET LIQUIDITY</span><span class="source-tag">WALCL − TGA − RRP</span></div>
+        <div class="net-row"><div><div id="netLiquidity" class="net-value">—</div><div id="netChange" class="metric-trend">—</div></div><div class="net-note">A simplified proxy, not an official Fed measure. All three series are aligned to their latest available dates; missing observations are not interpolated.</div></div>
+        <div id="netChart" class="chart"></div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div><div class="eyebrow">CRYPTO MARKET STRUCTURE</div><h2>Risk appetite &amp; rotation</h2></div></div>
+      <div class="cards-grid">
+        <article class="panel metric"><div class="metric-head"><span>TOTAL CRYPTO MARKET CAP</span><span class="source-tag">COINPAPRIKA</span></div><div id="totalCap" class="metric-value">—</div><div class="metric-foot">Global market estimate</div></article>
+        <article class="panel metric"><div class="metric-head"><span>BTC DOMINANCE</span><span class="source-tag">COINPAPRIKA</span></div><div id="dominance" class="metric-value">—</div><div id="dominanceTrend" class="metric-foot">—</div></article>
+        <article class="panel metric"><div class="metric-head"><span>ALTCOIN MARKET CAP</span><span class="source-tag">DERIVED</span></div><div id="altCap" class="metric-value">—</div><div class="metric-foot">Total cap less BTC market cap</div></article>
+        <article class="panel metric"><div class="metric-head"><span>ETHEREUM</span><span class="source-tag">COINPAPRIKA</span></div><div id="ethPrice" class="metric-value">—</div><div id="ethChange" class="metric-foot">—</div></article>
+        <article class="panel metric"><div class="metric-head"><span>STABLECOIN SUPPLY</span><span class="source-tag">DEFILLAMA</span></div><div id="stableSupply" class="metric-value">—</div><div id="stableDate" class="metric-foot">Global circulating supply</div></article>
+      </div>
+      <article class="panel watch-panel">
+        <div class="metric-head"><span>YOUR ALTCOIN WATCHLIST</span><span class="source-tag">USD · INDICATIVE</span></div>
+        <div class="watch-grid" id="watchlist">
+          <div class="watch-item"><span>VET</span><b>—</b><small>Loading</small></div>
+          <div class="watch-item"><span>ZIL</span><b>—</b><small>Loading</small></div>
+          <div class="watch-item"><span>RENDER</span><b>—</b><small>Loading</small></div>
+          <div class="watch-item"><span>APT</span><b>—</b><small>Loading</small></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div><div class="eyebrow">SIGNAL INTERPRETATION</div><h2>What the data is saying</h2></div></div>
+      <div class="signal-grid">
+        <article class="panel signal"><div class="signal-head"><b>LIQUIDITY</b><span id="liquidityBadge" class="badge neutral">INSUFFICIENT DATA</span></div><p id="liquidityText">Waiting for the Fed and Treasury series.</p></article>
+        <article class="panel signal"><div class="signal-head"><b>BITCOIN TREND</b><span id="btcBadge" class="badge neutral">INSUFFICIENT DATA</span></div><p id="btcText">Waiting for market observations.</p></article>
+        <article class="panel signal"><div class="signal-head"><b>ALTCOIN ROTATION</b><span id="altBadge" class="badge neutral">INSUFFICIENT DATA</span></div><p id="altText">A fall in BTC dominance alone is not enough; altcoin market cap must also expand.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div><div class="eyebrow">ALERTS</div><h2>Signal notifications</h2></div></div>
+      <article class="panel alerts-panel">
+        <div><b>Browser notifications</b><p class="muted small">Alerts are checked when this dashboard is open. Android may suspend background tabs, so this is not a guaranteed 24/7 push service.</p></div>
+        <button id="notifyBtn" class="primary-btn">Enable notifications</button>
+        <div class="alert-options">
+          <label><input id="bullAlerts" type="checkbox" checked> Bullish regime changes</label>
+          <label><input id="bearAlerts" type="checkbox" checked> Risk-off warnings</label>
+          <label><input id="altAlerts" type="checkbox" checked> Altcoin-season conditions</label>
+        </div>
+        <div id="alertStatus" class="muted small">Notifications not enabled.</div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div><div class="eyebrow">DATA TRANSPARENCY</div><h2>Sources &amp; limitations</h2></div></div>
+      <article class="panel sources">
+        <p><b>CoinPaprika:</b> BTC, ETH, VET, ZIL, RENDER, APT, total market cap and BTC dominance. Free personal-use API; prices can be delayed by several minutes.</p>
+        <p><b>FRED:</b> WALCL, WTREGEN, RRPONTSYD and SOFR. These are published on different schedules. FRED's public CSV graph endpoint is accessed through a public CORS relay because FRED does not provide browser CORS headers on that CSV endpoint.</p>
+        <p><b>DeFiLlama:</b> stablecoin supply endpoint is queried as a secondary liquidity/risk-appetite measure when available.</p>
+        <p><b>Not included in this free first version:</b> reliable daily global M2 aggregation, ETF flow series, and a licensed live DXY feed. They are deliberately not guessed or replaced with synthetic values.</p>
+        <p><b>Scoring:</b> the 0–100 score is a transparent heuristic composite, not a calibrated probability, investment recommendation or forecast. Missing inputs reduce confidence rather than being silently filled.</p>
+        <div class="source-links"><a href="https://coinpaprika.com/developers/quickstart" target="_blank" rel="noreferrer">CoinPaprika API</a><a href="https://fred.stlouisfed.org/" target="_blank" rel="noreferrer">FRED</a><a href="https://defillama.com/docs/api" target="_blank" rel="noreferrer">DeFiLlama API</a></div>
+      </article>
+    </section>
+    <footer>MACROPULSE · Personal research tool · Not investment advice · <span id="version">v1.0</span></footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
